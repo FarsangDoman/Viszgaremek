@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Cloud Cafe - Játékok</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+h1{
+color:#ff8c42;
+margin-bottom:30px;
+text-shadow:0 0 10px #ff8c42;
+}
+
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+max-width:1000px;
+margin:auto;
+}
+
+.game{
+background:#1b1b1b;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(255,140,66,0.3);
+transition:0.3s;
+}
+
+.game:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #ff8c42;
+}
+
+.game img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.game h3{
+margin:10px 0;
+color:#ff8c42;
+}
+
+.game p{
+padding-bottom:15px;
+color:#ccc;
+}
+
+.button{
+display:inline-block;
+margin-top:40px;
+padding:12px 22px;
+background:#ff8c42;
+border-radius:25px;
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.button:hover{
+background:#ff6a00;
+box-shadow:0 0 15px #ff8c42;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Aktuális játékok</h1>
+
+<div class="games">
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg">
+<h3>Counter Strike 2</h3>
+<p>Kompetitív FPS</p>
+</div>
+
+<div class="game">
+<img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg">
+<h3>League of Legends</h3>
+<p>MOBA</p>
+</div>
+
+<div class="game">
+<img src="maxresdefault (1).jpg">
+<h3>Fortnite</h3>
+<p>Battle Royale</p>
+</div>
+
+<div class="game">
+<img src="valorant.jpg">
+<h3>Valorant</h3>
+<p>Taktikai FPS</p>
+</div>
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg">
+<h3>GTA V</h3>
+<p>Role Play, Online, Story Mode</p>
+</div>
+
+<div class="game">
+<img src="minecraft.webp">
+<h3>Minecraft</h3>
+<p>TNT Run, BedWars, SkyPvP</p>
+</div>
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/252950/header.jpg">
+<h3>Rocket League</h3>
+<p>Autós sport játék</p>
+</div>
+
+<div class="game">
+<img src="cod warzone.jpg">
+<h3>Call of Duty Warzone</h3>
+<p>Battle Royale</p>
+</div>
+
+<div class="game">
+<img src="fifa2026.avif">
+<h3>Fifa 2026</h3>
+<p>1v1</p>
+</div>
+
+</div>
+
+<a href="cloudcafe.html" class="button">⬅ Vissza</a>
+
+</body>
+</html>

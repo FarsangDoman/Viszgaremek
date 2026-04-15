@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Foglalás</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+.box{
+background:#1a1a1a;
+padding:30px;
+border-radius:15px;
+width:400px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:none;
+}
+
+button{
+background:#ff8c42;
+border:none;
+padding:12px;
+width:100%;
+border-radius:20px;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>PC Foglalás</h2>
+
+<input id="name" placeholder="Név">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Telefon">
+
+<input id="date" placeholder="Dátum">
+
+<select id="people">
+
+<option value="1">1 fő</option>
+<option value="2">2 fő</option>
+<option value="3">3 fő</option>
+
+</select>
+
+<div id="price">Ár: 2500 Ft</div>
+
+<br>
+
+<button onclick="pay()">Fizetés</button>
+
+</div>
+
+<script>
+
+flatpickr("#date",{ dateFormat:"Y-m-d" })
+
+let people=document.getElementById("people")
+
+people.onchange=()=>{
+document.getElementById("price").innerText="Ár: "+people.value*2500+" Ft"
+}
+
+let nameInput=document.getElementById("name")
+let phoneInput=document.getElementById("phone")
+let emailInput=document.getElementById("email")
+
+// csak betűk a névhez
+nameInput.addEventListener("input",()=>{
+nameInput.value=nameInput.value.replace(/[^a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ ]/g,"")
+})
+
+// csak szám a telefonhoz
+phoneInput.addEventListener("input",()=>{
+phoneInput.value=phoneInput.value.replace(/[^0-9]/g,"")
+})
+
+function validateEmail(email){
+return email.includes("@")
+}
+
+function pay(){
+
+let name=document.getElementById("name").value
+let email=document.getElementById("email").value
+let phone=document.getElementById("phone").value
+
+if(name=="" || email=="" || phone==""){
+alert("Kérlek tölts ki minden mezőt")
+return
+}
+
+if(!email.includes("@")){
+alert("Az emailnek tartalmaznia kell @ jelet")
+return
+}
+
+window.location.href="payment.html"
+
+}
+
+</script>
+
+</body>
+</html>

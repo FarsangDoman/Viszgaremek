@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Fizetés</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+.box{
+background:#1a1a1a;
+padding:30px;
+border-radius:15px;
+width:400px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:none;
+}
+
+button{
+background:#4CAF50;
+border:none;
+padding:12px;
+width:100%;
+border-radius:20px;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Bankkártyás fizetés</h2>
+
+<input id="card" placeholder="Kártyaszám (16 szám)">
+<input id="expiry" placeholder="Lejárat (MM/YY)">
+<input id="cvc" placeholder="CVC">
+
+<button onclick="pay()">Fizetés</button>
+
+</div>
+
+<script>
+
+let card=document.getElementById("card")
+let cvc=document.getElementById("cvc")
+
+// kártyaszám csak szám
+card.addEventListener("input",()=>{
+card.value=card.value.replace(/[^0-9]/g,"")
+})
+
+// CVC csak szám és max 3 karakter
+cvc.addEventListener("input",()=>{
+cvc.value=cvc.value.replace(/[^0-9]/g,"").slice(0,3)
+})
+
+function pay(){
+
+let cardNumber=card.value
+let expiry=document.getElementById("expiry").value
+let cvcValue=cvc.value
+
+if(cardNumber.length!=16){
+alert("A kártyaszámnak 16 számjegyűnek kell lennie")
+return
+}
+
+if(cvcValue.length!=3){
+alert("A CVC pontosan 3 számjegy lehet")
+return
+}
+
+// lejárat ellenőrzés
+let parts=expiry.split("/")
+if(parts.length!=2){
+alert("Helyes formátum: MM/YY")
+return
+}
+
+let month=parseInt(parts[0])
+let year=parseInt(parts[1])
+
+if(month<1 || month>12){
+alert("Hibás hónap")
+return
+}
+
+// minimum 04/26
+if(year<26 || (year==26 && month<4)){
+alert("A kártya lejárt vagy túl régi (minimum 04/26)")
+return
+}
+
+alert("Fizetés sikeres")
+
+}
+
+</script>
+
+</body>
+</html>
